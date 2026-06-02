@@ -1,0 +1,835 @@
+[index.html](https://github.com/user-attachments/files/28519075/index.html)
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Mania – Home</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07090d;
+      --surface: #0d1117;
+      --card: #111720;
+      --border: #1e2d40;
+      --accent: #00e5ff;
+      --accent2: #ff2d55;
+      --accent3: #7c3aed;
+      --text: #e2eaf6;
+      --muted: #607080;
+      --glow: 0 0 20px rgba(0,229,255,.3);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* grid bg */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,229,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(7,9,13,.95) !important;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 0;
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--accent) !important;
+      letter-spacing: 2px;
+    }
+    .navbar-brand span { color: var(--accent2); }
+    .nav-link {
+      color: var(--muted) !important;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .2s;
+      padding: 1.2rem .9rem !important;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--accent) !important; }
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    .search-input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px 0 0 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .9rem;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { background: var(--card); border-color: var(--accent); color: var(--text); box-shadow: none; }
+    .btn-search {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 0 6px 6px 0;
+      font-weight: 700;
+      padding: 0 14px;
+    }
+
+    .nav-icon {
+      color: var(--muted);
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-icon:hover { color: var(--accent); }
+    .badge-cart {
+      position: absolute; top: -6px; right: -8px;
+      background: var(--accent2);
+      color: #fff;
+      font-size: .6rem;
+      width: 17px; height: 17px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', monospace;
+    }
+    .btn-login-nav {
+      background: var(--accent2);
+      color: #fff;
+      font-family: 'Orbitron', monospace;
+      font-size: .7rem;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 18px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .btn-login-nav:hover { opacity: .85; color: #fff; }
+
+    /* ── CARROSSEL ── */
+    #heroCarousel { position: relative; z-index: 1; }
+    .carousel-item {
+      min-height: 480px;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, #0d1f38, #1a0830);
+      padding: 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    .carousel-item::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(124,58,237,.25), transparent);
+      pointer-events: none;
+    }
+    .carousel-item.slide2 { background: linear-gradient(135deg, #0d1f2a, #001a10); }
+    .carousel-item.slide2::before { background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,229,255,.15), transparent); }
+    .carousel-item.slide3 { background: linear-gradient(135deg, #1f0d0d, #200a1a); }
+    .carousel-item.slide3::before { background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255,45,85,.2), transparent); }
+
+    .carousel-tag {
+      display: inline-block;
+      background: rgba(0,229,255,.1);
+      border: 1px solid rgba(0,229,255,.25);
+      color: var(--accent);
+      font-size: .7rem; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 20px; padding: 4px 14px; margin-bottom: 16px;
+    }
+    .carousel-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.8rem; font-weight: 900;
+      line-height: 1.1; margin-bottom: 14px;
+    }
+    .carousel-title .hl { color: var(--accent); text-shadow: var(--glow); }
+    .carousel-title .hl2 { color: var(--accent2); }
+    .carousel-desc { color: var(--muted); font-size: 1rem; max-width: 420px; margin-bottom: 28px; line-height: 1.7; }
+    .carousel-emoji {
+      font-size: 9rem; line-height: 1;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(0,229,255,.3));
+    }
+    .btn-hero {
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      color: var(--bg);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700; font-size: .78rem; letter-spacing: 2px;
+      padding: 12px 28px; border-radius: 4px; border: none;
+      text-decoration: none; display: inline-block;
+      transition: opacity .2s, box-shadow .2s;
+    }
+    .btn-hero:hover { opacity: .85; box-shadow: 0 0 28px rgba(0,229,255,.4); color: var(--bg); }
+    .carousel-control-prev, .carousel-control-next {
+      width: 50px; opacity: 1;
+    }
+    .carousel-control-prev-icon, .carousel-control-next-icon {
+      background-color: rgba(0,229,255,.15);
+      border-radius: 50%; padding: 20px;
+      background-size: 50%;
+      border: 1px solid rgba(0,229,255,.2);
+    }
+    .carousel-indicators [data-bs-target] {
+      background-color: var(--muted);
+      width: 8px; height: 8px; border-radius: 50%; border: none;
+    }
+    .carousel-indicators .active { background-color: var(--accent); }
+
+    /* ── SEÇÕES ── */
+    section { position: relative; z-index: 1; }
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .section-title::before { content: '//'; color: var(--accent2); margin-right: 10px; }
+    .section-title span { color: var(--accent); }
+
+    /* ── DESTAQUE ── */
+    .destaque { padding: 60px 0; }
+    .destaque-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      height: 100%;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .destaque-card::after {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(0,229,255,.08), transparent 70%);
+      pointer-events: none;
+    }
+    .destaque-card:hover {
+      border-color: rgba(0,229,255,.4);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 40px rgba(0,229,255,.08);
+    }
+    .destaque-icon { font-size: 3.5rem; margin-bottom: 14px; }
+    .destaque-brand { font-size: .7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+    .destaque-name { font-weight: 700; font-size: 1.05rem; margin: 4px 0 8px; }
+    .destaque-price { font-family: 'Orbitron', monospace; font-size: 1.3rem; color: var(--text); }
+    .destaque-old { font-size: .8rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .badge-dest {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--accent2);
+      color: #fff; font-size: .65rem;
+      font-family: 'Orbitron', monospace;
+      padding: 3px 10px; border-radius: 3px; letter-spacing: 1px;
+    }
+    .btn-add {
+      margin-top: 14px; width: 100%;
+      background: rgba(0,229,255,.07);
+      border: 1px solid rgba(0,229,255,.2);
+      color: var(--accent);
+      font-family: 'Orbitron', monospace;
+      font-size: .7rem; letter-spacing: 1px;
+      padding: 9px; border-radius: 6px;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-add:hover { background: rgba(0,229,255,.18); }
+
+    /* ── NOVIDADES ── */
+    .novidades { padding: 0 0 60px; }
+    .novidade-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex; align-items: center; gap: 16px;
+      transition: border-color .2s, transform .2s;
+    }
+    .novidade-item:hover { border-color: var(--accent); transform: translateX(4px); }
+    .novidade-icon { font-size: 2.2rem; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--surface); border-radius: 8px; flex-shrink: 0; }
+    .novidade-badge { font-size: .62rem; background: var(--accent); color: var(--bg); font-family: 'Orbitron', monospace; padding: 2px 8px; border-radius: 3px; margin-bottom: 4px; display: inline-block; }
+    .novidade-name { font-weight: 600; font-size: .9rem; margin-bottom: 2px; }
+    .novidade-price { font-family: 'Orbitron', monospace; font-size: .95rem; color: var(--accent); }
+
+    /* ── GALERIA ── */
+    .galeria { padding: 0 0 60px; }
+    .galeria-item {
+      aspect-ratio: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      cursor: pointer;
+      overflow: hidden; position: relative;
+      transition: transform .25s, border-color .25s;
+    }
+    .galeria-item:hover { transform: scale(1.04); border-color: var(--accent); }
+    .galeria-item .overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,229,255,.08);
+      display: flex; align-items: flex-end;
+      padding: 12px;
+      opacity: 0; transition: opacity .25s;
+    }
+    .galeria-item:hover .overlay { opacity: 1; }
+    .overlay-text { font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+    .galeria-item.tall { aspect-ratio: .5; }
+
+    /* ── PROMO STRIP ── */
+    .promo-strip {
+      background: linear-gradient(90deg, var(--accent3), var(--accent2));
+      padding: 18px 0;
+      text-align: center;
+      font-family: 'Orbitron', monospace;
+      font-size: .85rem; letter-spacing: 2px;
+      color: #fff; margin-bottom: 0;
+      position: relative; z-index: 1;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 50px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative; z-index: 1;
+    }
+    .feature-box { text-align: center; padding: 16px; }
+    .feature-box i { font-size: 2rem; color: var(--accent); margin-bottom: 10px; display: block; }
+    .feature-box h6 { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+    .feature-box p { font-size: .8rem; color: var(--muted); margin: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 20px;
+      position: relative; z-index: 1;
+    }
+    .footer-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.3rem; color: var(--accent); }
+    .footer-logo span { color: var(--accent2); }
+    .footer-desc { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+    .footer-title { font-family: 'Orbitron', monospace; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-link { display: block; color: var(--text); text-decoration: none; font-size: .85rem; margin-bottom: 8px; transition: color .2s; }
+    .footer-link:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 36px; font-size: .78rem; color: var(--muted); }
+    .pay-badge { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; font-size: .7rem; color: var(--muted); margin-right: 6px; }
+
+    /* ── TOAST ── */
+    .toast-container { z-index: 9999; }
+    .gm-toast {
+      background: var(--card) !important;
+      border: 1px solid var(--accent) !important;
+      color: var(--text) !important;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .carousel-item { padding: 40px 24px; min-height: auto; }
+      .carousel-title { font-size: 1.8rem; }
+      .carousel-emoji { font-size: 5rem; }
+      .galeria-item.tall { aspect-ratio: 1; }
+    }
+    @media (max-width: 576px) {
+      .carousel-title { font-size: 1.4rem; }
+      .destaque-card { margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="cartToast" class="toast gm-toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">
+        <i class="bi bi-check-circle-fill text-info me-2"></i>
+        <span id="toastMsg">Produto adicionado ao carrinho!</span>
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">GAME<span>MANIA</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Consoles</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Periféricos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">PCs Gamer</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Ofertas</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <div class="input-group input-group-sm" style="width:220px">
+          <input type="text" class="form-control search-input" placeholder="Buscar…" id="searchInput">
+          <button class="btn-search btn" type="button" id="btnSearch"><i class="bi bi-search"></i></button>
+        </div>
+        <a href="#" class="nav-icon position-relative"><i class="bi bi-heart"></i></a>
+        <a href="#" class="nav-icon position-relative" id="cartIcon">
+          <i class="bi bi-bag"></i>
+          <span class="badge-cart" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="btn-login-nav">Entrar</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- CARROSSEL -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <div class="container h-100">
+        <div class="row align-items-center" style="min-height:480px">
+          <div class="col-lg-6">
+            <div class="carousel-tag">⚡ Lançamento 2025</div>
+            <h1 class="carousel-title">O Setup<br><span class="hl">Definitivo</span><br>Chegou</h1>
+            <p class="carousel-desc">Hardware de ponta para quem leva os games a sério. Entrega em todo o Brasil.</p>
+            <a href="#destaque" class="btn-hero">Ver Destaques</a>
+          </div>
+          <div class="col-lg-6 text-center d-none d-lg-block">
+            <div class="carousel-emoji">🖥️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item slide2">
+      <div class="container h-100">
+        <div class="row align-items-center" style="min-height:480px">
+          <div class="col-lg-6">
+            <div class="carousel-tag" style="border-color:rgba(0,229,255,.3)">🎧 Áudio Pro</div>
+            <h1 class="carousel-title">Headsets<br><span class="hl">Sem Ruído,</span><br>Só Vitória</h1>
+            <p class="carousel-desc">Cancelamento de ruído, som surround 7.1 e conforto para horas de jogo.</p>
+            <a href="#" class="btn-hero" style="background:linear-gradient(135deg,var(--accent),#00897b)">Comprar Agora</a>
+          </div>
+          <div class="col-lg-6 text-center d-none d-lg-block">
+            <div class="carousel-emoji">🎧</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item slide3">
+      <div class="container h-100">
+        <div class="row align-items-center" style="min-height:480px">
+          <div class="col-lg-6">
+            <div class="carousel-tag" style="border-color:rgba(255,45,85,.3);color:var(--accent2)">🔥 Oferta</div>
+            <h1 class="carousel-title">Até <span class="hl2">40% OFF</span><br>em Controles<br>Pro</h1>
+            <p class="carousel-desc">DualSense, Xbox Elite e muito mais com frete grátis. Só esta semana!</p>
+            <a href="#" class="btn-hero" style="background:linear-gradient(135deg,var(--accent2),var(--accent3))">Ver Ofertas</a>
+          </div>
+          <div class="col-lg-6 text-center d-none d-lg-block">
+            <div class="carousel-emoji">🎮</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  🚚 FRETE GRÁTIS acima de R$299 &nbsp;|&nbsp; 🔥 PIX com 10% OFF &nbsp;|&nbsp; 🎮 SUPORTE 24/7
+</div>
+
+<!-- DESTAQUE -->
+<section class="destaque container" id="destaque">
+  <h2 class="section-title">Produtos em <span>Destaque</span></h2>
+  <div class="row g-3">
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="destaque-card">
+        <span class="badge-dest">HOT</span>
+        <div class="destaque-icon">🖱️</div>
+        <div class="destaque-brand">Logitech</div>
+        <div class="destaque-name">G Pro X Superlight 2</div>
+        <div>
+          <span class="destaque-price">R$ 649,90</span>
+          <span class="destaque-old">R$849</span>
+        </div>
+        <div style="color:#f0b429;font-size:.8rem;margin-top:6px">★★★★★ <span style="color:var(--muted)">(1.2k)</span></div>
+        <button class="btn-add" onclick="addCart('G Pro X Superlight 2')">+ Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="destaque-card">
+        <span class="badge-dest" style="background:var(--accent);color:var(--bg)">NOVO</span>
+        <div class="destaque-icon">⌨️</div>
+        <div class="destaque-brand">Razer</div>
+        <div class="destaque-name">BlackWidow V4 Pro</div>
+        <div>
+          <span class="destaque-price">R$ 1.199,00</span>
+          <span class="destaque-old">R$1.499</span>
+        </div>
+        <div style="color:#f0b429;font-size:.8rem;margin-top:6px">★★★★☆ <span style="color:var(--muted)">(876)</span></div>
+        <button class="btn-add" onclick="addCart('BlackWidow V4 Pro')">+ Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="destaque-card">
+        <div class="destaque-icon">🖥️</div>
+        <div class="destaque-brand">Samsung</div>
+        <div class="destaque-name">Odyssey G7 32" 240Hz</div>
+        <div>
+          <span class="destaque-price">R$ 3.499,00</span>
+          <span class="destaque-old">R$4.299</span>
+        </div>
+        <div style="color:#f0b429;font-size:.8rem;margin-top:6px">★★★★★ <span style="color:var(--muted)">(543)</span></div>
+        <button class="btn-add" onclick="addCart('Odyssey G7')">+ Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="destaque-card">
+        <span class="badge-dest" style="background:var(--accent3)">-30%</span>
+        <div class="destaque-icon">🎮</div>
+        <div class="destaque-brand">Sony</div>
+        <div class="destaque-name">DualSense Edge PS5</div>
+        <div>
+          <span class="destaque-price">R$ 699,90</span>
+          <span class="destaque-old">R$999</span>
+        </div>
+        <div style="color:#f0b429;font-size:.8rem;margin-top:6px">★★★★★ <span style="color:var(--muted)">(2.3k)</span></div>
+        <button class="btn-add" onclick="addCart('DualSense Edge PS5')">+ Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOVIDADES -->
+<section class="novidades container">
+  <div class="row">
+    <div class="col-lg-8">
+      <h2 class="section-title">Últimas <span>Novidades</span></h2>
+      <div class="row g-3" id="novidades-list">
+
+        <div class="col-12">
+          <div class="novidade-item">
+            <div class="novidade-icon">🎧</div>
+            <div class="flex-grow-1">
+              <span class="novidade-badge">NOVO</span>
+              <div class="novidade-name">HyperX Cloud III Wireless</div>
+              <div style="font-size:.78rem;color:var(--muted)">Cancelamento de ruído ativo · 100h bateria</div>
+            </div>
+            <div class="text-end">
+              <div class="novidade-price">R$ 799,90</div>
+              <button class="btn-add" style="width:auto;padding:5px 12px;font-size:.65rem;margin-top:6px" onclick="addCart('HyperX Cloud III')">+ Carrinho</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="novidade-item">
+            <div class="novidade-icon">🕹️</div>
+            <div class="flex-grow-1">
+              <span class="novidade-badge">NOVO</span>
+              <div class="novidade-name">Xbox Elite Series 3</div>
+              <div style="font-size:.78rem;color:var(--muted)">Gatilhos ajustáveis · Removível · 40h bateria</div>
+            </div>
+            <div class="text-end">
+              <div class="novidade-price">R$ 1.099,00</div>
+              <button class="btn-add" style="width:auto;padding:5px 12px;font-size:.65rem;margin-top:6px" onclick="addCart('Xbox Elite Series 3')">+ Carrinho</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="novidade-item">
+            <div class="novidade-icon">💺</div>
+            <div class="flex-grow-1">
+              <span class="novidade-badge" style="background:var(--accent2)">QUENTE</span>
+              <div class="novidade-name">Cadeira Gamer SecretLab Titan Evo</div>
+              <div style="font-size:.78rem;color:var(--muted)">Couro magnético · Lombar ajustável · Preto/Ciano</div>
+            </div>
+            <div class="text-end">
+              <div class="novidade-price">R$ 4.299,00</div>
+              <button class="btn-add" style="width:auto;padding:5px 12px;font-size:.65rem;margin-top:6px" onclick="addCart('SecretLab Titan Evo')">+ Carrinho</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="novidade-item">
+            <div class="novidade-icon">🖨️</div>
+            <div class="flex-grow-1">
+              <span class="novidade-badge">NOVO</span>
+              <div class="novidade-name">NVIDIA GeForce RTX 5080</div>
+              <div style="font-size:.78rem;color:var(--muted)">16GB GDDR7 · DLSS 4 · Ray Tracing</div>
+            </div>
+            <div class="text-end">
+              <div class="novidade-price">R$ 8.999,00</div>
+              <button class="btn-add" style="width:auto;padding:5px 12px;font-size:.65rem;margin-top:6px" onclick="addCart('RTX 5080')">+ Carrinho</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="col-lg-4 mt-4 mt-lg-0">
+      <h2 class="section-title">Oferta do <span>Dia</span></h2>
+      <div class="destaque-card text-center">
+        <div style="font-size:5rem;margin-bottom:12px">🎯</div>
+        <div class="destaque-brand">SteelSeries</div>
+        <div class="destaque-name" style="font-size:1.1rem">Apex Pro TKL 2024</div>
+        <div style="margin:10px 0">
+          <span class="destaque-price">R$ 899,00</span>
+          <span class="destaque-old">R$1.299</span>
+        </div>
+        <div style="font-size:.75rem;color:var(--muted);margin-bottom:14px">Termina em:</div>
+        <div class="d-flex justify-content-center gap-2 mb-3">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;min-width:58px;text-align:center">
+            <div style="font-family:'Orbitron',monospace;font-size:1.5rem;color:var(--accent)" id="cd-h">08</div>
+            <div style="font-size:.6rem;color:var(--muted)">HORAS</div>
+          </div>
+          <div style="font-family:'Orbitron',monospace;font-size:1.4rem;color:var(--accent2);align-self:center">:</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;min-width:58px;text-align:center">
+            <div style="font-family:'Orbitron',monospace;font-size:1.5rem;color:var(--accent)" id="cd-m">34</div>
+            <div style="font-size:.6rem;color:var(--muted)">MIN</div>
+          </div>
+          <div style="font-family:'Orbitron',monospace;font-size:1.4rem;color:var(--accent2);align-self:center">:</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;min-width:58px;text-align:center">
+            <div style="font-family:'Orbitron',monospace;font-size:1.5rem;color:var(--accent)" id="cd-s">17</div>
+            <div style="font-size:.6rem;color:var(--muted)">SEG</div>
+          </div>
+        </div>
+        <button class="btn-add" onclick="addCart('Apex Pro TKL 2024')">🔥 Comprar Agora</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="galeria container">
+  <h2 class="section-title">Galeria de <span>Produtos</span></h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Monitores')">
+        🖥️
+        <div class="overlay"><span class="overlay-text">Monitores</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Headsets')">
+        🎧
+        <div class="overlay"><span class="overlay-text">Headsets</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Teclados')">
+        ⌨️
+        <div class="overlay"><span class="overlay-text">Teclados</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Mouses')">
+        🖱️
+        <div class="overlay"><span class="overlay-text">Mouses</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Cadeiras')">
+        💺
+        <div class="overlay"><span class="overlay-text">Cadeiras</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Controles')">
+        🎮
+        <div class="overlay"><span class="overlay-text">Controles</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('GPUs')">
+        🖨️
+        <div class="overlay"><span class="overlay-text">GPUs</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="galeria-item" onclick="showGallery('Acessórios')">
+        🎯
+        <div class="overlay"><span class="overlay-text">Acessórios</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><div class="feature-box"><i class="bi bi-truck"></i><h6>Frete Grátis</h6><p>Acima de R$299 para todo o Brasil</p></div></div>
+      <div class="col-6 col-md-3"><div class="feature-box"><i class="bi bi-shield-lock"></i><h6>Pagamento Seguro</h6><p>Pix, cartão, boleto com criptografia</p></div></div>
+      <div class="col-6 col-md-3"><div class="feature-box"><i class="bi bi-arrow-repeat"></i><h6>Troca Fácil</h6><p>30 dias para devolver sem burocracia</p></div></div>
+      <div class="col-6 col-md-3"><div class="feature-box"><i class="bi bi-headset"></i><h6>Suporte 24/7</h6><p>Atendimento por gamers de verdade</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-logo">GAME<span>MANIA</span></div>
+        <p class="footer-desc">A maior loja gamer do Brasil. Do centro de São Paulo para o país inteiro — hardware, periféricos e muito mais.</p>
+        <div class="mt-3 d-flex gap-3">
+          <a href="#" style="color:var(--muted);font-size:1.3rem;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-instagram"></i></a>
+          <a href="#" style="color:var(--muted);font-size:1.3rem;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" style="color:var(--muted);font-size:1.3rem;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-youtube"></i></a>
+          <a href="#" style="color:var(--muted);font-size:1.3rem;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-twitch"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Loja</div>
+        <a href="#" class="footer-link">Novidades</a>
+        <a href="#" class="footer-link">Promoções</a>
+        <a href="#" class="footer-link">Mais Vendidos</a>
+        <a href="#" class="footer-link">Marcas</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Ajuda</div>
+        <a href="#" class="footer-link">Rastrear Pedido</a>
+        <a href="#" class="footer-link">Trocas</a>
+        <a href="#" class="footer-link">Fale Conosco</a>
+        <a href="#" class="footer-link">FAQ</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Empresa</div>
+        <a href="#" class="footer-link">Sobre Nós</a>
+        <a href="#" class="footer-link">Blog</a>
+        <a href="#" class="footer-link">Carreiras</a>
+        <a href="#" class="footer-link">Privacidade</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Newsletter</div>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Receba ofertas exclusivas</p>
+        <div class="input-group input-group-sm">
+          <input type="email" class="form-control search-input" placeholder="seu@email.com" id="newsletterEmail">
+          <button class="btn-search btn" onclick="subscribeNewsletter()"><i class="bi bi-send"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>© 2025 Game Mania — CNPJ 00.000.000/0001-00 · São Paulo, SP</span>
+      <div>
+        <span class="pay-badge">Pix</span>
+        <span class="pay-badge">Visa</span>
+        <span class="pay-badge">Master</span>
+        <span class="pay-badge">Boleto</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+  // ── CARRINHO ──
+  let cartQty = 0;
+
+  function addCart(name) {
+    cartQty++;
+    $('#cartCount').text(cartQty).css('transform','scale(1.4)');
+    setTimeout(() => $('#cartCount').css('transform','scale(1)'), 200);
+    $('#toastMsg').text(`"${name}" adicionado ao carrinho!`);
+    const toast = new bootstrap.Toast(document.getElementById('cartToast'));
+    toast.show();
+  }
+
+  // ── GALERIA ──
+  function showGallery(cat) {
+    $('#toastMsg').text(`Explorando categoria: ${cat}`);
+    const toast = new bootstrap.Toast(document.getElementById('cartToast'));
+    toast.show();
+  }
+
+  // ── BUSCA ──
+  $('#btnSearch').on('click', function() {
+    const q = $('#searchInput').val().trim();
+    if (!q) return;
+    $('#toastMsg').text(`Buscando por: "${q}"`);
+    const toast = new bootstrap.Toast(document.getElementById('cartToast'));
+    toast.show();
+  });
+  $('#searchInput').on('keypress', function(e) {
+    if (e.which === 13) $('#btnSearch').click();
+  });
+
+  // ── NEWSLETTER ──
+  function subscribeNewsletter() {
+    const email = $('#newsletterEmail').val().trim();
+    if (!email || !email.includes('@')) {
+      $('#toastMsg').text('Por favor, insira um e-mail válido.');
+    } else {
+      $('#toastMsg').text(`✅ Inscrito com sucesso: ${email}`);
+      $('#newsletterEmail').val('');
+    }
+    const toast = new bootstrap.Toast(document.getElementById('cartToast'));
+    toast.show();
+  }
+
+  // ── COUNTDOWN ──
+  let total = 8*3600 + 34*60 + 17;
+  setInterval(function() {
+    if (total <= 0) return;
+    total--;
+    $('#cd-h').text(String(Math.floor(total/3600)).padStart(2,'0'));
+    $('#cd-m').text(String(Math.floor((total%3600)/60)).padStart(2,'0'));
+    $('#cd-s').text(String(total%60).padStart(2,'0'));
+  }, 1000);
+</script>
+</body>
+</html>
